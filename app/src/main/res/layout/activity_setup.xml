@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Letakkan HP" android:textSize="26sp" android:textStyle="bold" />
+            <id.posecare.app.ReferenceView android:id="@+id/fig" style="@style/Card" android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginTop="12dp" />
+            <TextView android:id="@+id/tvEx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="16sp" />
+            <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:textSize="16sp" android:textStyle="bold" android:text="📏  Jarak HP ± 2 meter dari pasien" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:textSize="16sp" android:textStyle="bold" android:text="📐  HP tegak di tripod, tegak lurus arah gerakan" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:textSize="16sp" android:textStyle="bold" android:text="💡  Ruangan terang, tidak membelakangi jendela" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:textSize="16sp" android:textStyle="bold" android:text="👤  Hanya pasien yang terlihat di kamera" />
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Kamera" android:textStyle="bold" />
+            <RadioGroup android:id="@+id/rgCam" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <RadioButton android:id="@+id/rbFront" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Depan" android:textSize="16sp" />
+                <RadioButton android:id="@+id/rbBack" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Belakang" android:textSize="16sp" />
+            </RadioGroup>
+        </LinearLayout>
+    </ScrollView>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnStart" style="@style/BigButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" android:text="Nyalakan kamera" />
+</LinearLayout>

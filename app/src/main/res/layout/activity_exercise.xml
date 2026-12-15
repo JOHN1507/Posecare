@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/dark">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.camera.view.PreviewView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <id.posecare.app.OverlayView android:id="@+id/overlay" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="12dp"
+            android:background="@drawable/bg_pill" android:orientation="vertical" android:padding="10dp">
+            <TextView android:id="@+id/tvReps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0/10" android:textColor="@color/white" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="REPETISI" android:textColor="@color/white" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/scoreBox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end"
+            android:layout_margin="12dp" android:background="@drawable/bg_score" android:gravity="center" android:minWidth="110dp" android:orientation="vertical" android:padding="10dp">
+            <TextView android:id="@+id/tvScore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–" android:textColor="@color/white" android:textSize="34sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KEMIRIPAN GERAK" android:textColor="@color/white" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvCue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp"
+            android:layout_marginTop="96dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_cue" android:padding="12dp"
+            android:text="Ikuti gerakan pada pose acuan." android:textColor="@color/ink" android:textSize="18sp" android:textStyle="bold" />
+        <id.posecare.app.ReferenceView android:id="@+id/ref" android:layout_width="130dp" android:layout_height="130dp"
+            android:layout_gravity="bottom|end" android:layout_margin="12dp" android:background="@drawable/bg_ref" />
+        <TextView android:id="@+id/tvOverlay" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="#99050F12" android:gravity="center" android:padding="24dp" android:textColor="@color/white"
+            android:textSize="20sp" android:textStyle="bold" android:text="Memuat…" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPause" style="@style/BigButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="❚❚ Jeda"
+            android:textColor="@color/ink" app:backgroundTint="@color/white" xmlns:app="http://schemas.android.com/apk/res-auto" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnStop" style="@style/BigButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:text="■ Berhenti"
+            app:backgroundTint="@color/red" xmlns:app="http://schemas.android.com/apk/res-auto" />
+    </LinearLayout>
+</LinearLayout>

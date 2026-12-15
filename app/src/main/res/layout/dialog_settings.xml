@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nama pasien (opsional)" android:textStyle="bold" />
+    <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="mis. Pak Budi" android:inputType="textPersonName" android:maxLength="30" />
+    <TextView android:id="@+id/tvTau" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textStyle="bold" />
+    <SeekBar android:id="@+id/sbTau" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="45" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Semakin kecil, penilaian semakin ketat. Atur sesuai arahan fisioterapis." android:textSize="12sp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Target repetisi" android:textStyle="bold" />
+    <RadioGroup android:id="@+id/rgReps" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <RadioButton android:id="@+id/r5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="5" />
+        <RadioButton android:id="@+id/r10" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="10" />
+        <RadioButton android:id="@+id/r15" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="15" />
+    </RadioGroup>
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swVoice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Aba-aba suara" />
+</LinearLayout>

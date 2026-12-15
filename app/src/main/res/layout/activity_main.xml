@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@mipmap/ic_launcher" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:text="POSECARE" android:textSize="20sp" android:textStyle="bold" android:letterSpacing="0.05" />
+            </LinearLayout>
+            <TextView android:id="@+id/tvGreet" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:text="Selamat datang 👋" android:textSize="28sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Pilih latihan dari program fisioterapis. Ketuk latihan untuk mulai." android:textColor="@color/muted" android:textSize="16sp" />
+            <LinearLayout android:id="@+id/exList" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:orientation="vertical" android:paddingTop="4dp" android:paddingBottom="4dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout style="@style/Card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sesi tersimpan" android:textColor="@color/muted" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvSesi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textSize="26sp" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout style="@style/Card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="6dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Skor rata-rata 7 hari" android:textColor="@color/muted" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvSkor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–" android:textSize="26sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="@string/disclaimer" android:textColor="@color/muted" android:textSize="12.5sp" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMulai" style="@style/BigButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:text="▶ Mulai latihan" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRiwayat" style="@style/GhostButton"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="Riwayat" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSetelan" style="@style/GhostButton"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:text="Setelan" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

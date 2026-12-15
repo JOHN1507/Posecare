@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">POSECARE</string>
+    <string name="disclaimer">POSECARE adalah alat bantu latihan non-diagnostik di bawah arahan fisioterapis. Skor menunjukkan kemiripan gerak dengan pose acuan, bukan pengukuran klinis.</string>
+</resources>

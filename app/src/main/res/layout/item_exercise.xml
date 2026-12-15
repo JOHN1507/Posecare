@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:paddingTop="10dp" android:paddingBottom="10dp"
+    android:background="?attr/selectableItemBackground">
+    <id.posecare.app.ReferenceView android:id="@+id/fig" android:layout_width="58dp" android:layout_height="58dp" android:background="@color/mint" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/tvNama" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/muted" android:textSize="13.5sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="12.5sp" android:textStyle="bold" android:textColor="@color/teal" android:paddingStart="8dp" />
+</LinearLayout>

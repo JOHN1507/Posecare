@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Riwayat latihan" android:textSize="28sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tersimpan di HP ini. Tunjukkan ke fisioterapis saat kontrol, atau salin datanya." android:textColor="@color/muted" />
+            <LinearLayout android:id="@+id/list" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCopy" style="@style/BigButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Salin data untuk fisioterapis" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/GhostButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hapus semua riwayat" />
+    </LinearLayout>
+</LinearLayout>
