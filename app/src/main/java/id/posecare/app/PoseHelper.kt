@@ -23,13 +23,23 @@ class PoseHelper(
     private val onResult: (landmarks: List<Pt>?, imgW: Int, imgH: Int) -> Unit,
     private val onError: (String) -> Unit
 ) {
+    @Volatile
     private var landmarker: PoseLandmarker? = null
 
-    fun setup() {
-        landmarker = try { create(Delegate.GPU) } catch (e: Exception) {
+    /** Mengembalikan true jika model berhasil dimuat (GPU atau fallback CPU). */
+    fun setup(): Boolean {
+        landmarker = try {
+            create(Delegate.GPU)
+        } catch (e: Exception) {
             Log.w(TAG, "GPU tidak tersedia, pakai CPU", e)
-            try { create(Delegate.CPU) } catch (e2: Exception) { onError("Gagal memuat model pose: ${e2.message}"); null }
+            try {
+                create(Delegate.CPU)
+            } catch (e2: Exception) {
+                onError("Gagal memuat model deteksi pose. Pastikan file pose_landmarker_lite.task tersedia.\n(${e2.message})")
+                null
+            }
         }
+        return landmarker != null
     }
 
     private fun create(delegate: Delegate): PoseLandmarker {
@@ -50,24 +60,52 @@ class PoseHelper(
     /** Dipanggil dari analyzer CameraX untuk setiap frame. */
     fun detect(proxy: ImageProxy) {
         val lm = landmarker
-        if (lm == null) { proxy.close(); return }
+        if (lm == null) {
+            proxy.close()
+            return
+        }
         val frameTime = SystemClock.uptimeMillis()
-        val bitmap = proxy.toBitmap()
-        val matrix = Matrix().apply { postRotate(proxy.imageInfo.rotationDegrees.toFloat()) }
-        proxy.close()
-        val upright = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-        val mpImage = BitmapImageBuilder(upright).build()
-        try { lm.detectAsync(mpImage, frameTime) } catch (e: Exception) { Log.w(TAG, "detectAsync", e) }
+        val rotation = proxy.imageInfo.rotationDegrees
+        val bitmap = try {
+            proxy.toBitmap()
+        } catch (e: Exception) {
+            Log.w(TAG, "toBitmap failed", e)
+            null
+        } finally {
+            proxy.close()
+        }
+        if (bitmap == null) return
+
+        val upright = if (rotation != 0) {
+            val matrix = Matrix().apply { postRotate(rotation.toFloat()) }
+            val rotated = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+            if (rotated !== bitmap) bitmap.recycle()
+            rotated
+        } else {
+            bitmap
+        }
+
+        try {
+            val mpImage = BitmapImageBuilder(upright).build()
+            lm.detectAsync(mpImage, frameTime)
+        } catch (e: Exception) {
+            Log.w(TAG, "detectAsync", e)
+            if (!upright.isRecycled) upright.recycle()
+        }
     }
 
     private fun handleResult(result: PoseLandmarkerResult, input: MPImage) {
-        val w = input.width; val h = input.height
+        val w = input.width
+        val h = input.height
         val pose = result.landmarks().firstOrNull()
         val pts = pose?.map { p -> Pt(p.x() * w, p.y() * h, p.visibility().orElse(0f)) }
         onResult(pts, w, h)
     }
 
-    fun close() { landmarker?.close(); landmarker = null }
+    fun close() {
+        landmarker?.close()
+        landmarker = null
+    }
 
     companion object {
         const val MODEL = "pose_landmarker_lite.task"

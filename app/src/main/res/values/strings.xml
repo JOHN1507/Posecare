@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">POSECARE</string>
-    <string name="disclaimer">POSECARE adalah alat bantu latihan non-diagnostik di bawah arahan fisioterapis. Skor menunjukkan kemiripan gerak dengan pose acuan, bukan pengukuran klinis.</string>
+    <string name="disclaimer">POSECARE adalah alat bantu latihan non-diagnostik di bawah arahan fisioterapis. Seluruh deteksi pose berjalan 100% offline di HP tanpa menyimpan video.</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_settings">Setelan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_close">Tutup latihan</string>
+    <string name="cd_flip_camera">Ganti kamera depan atau belakang</string>
+    <string name="cd_toggle_voice">Aktifkan atau bisukan aba-aba suara</string>
 </resources>

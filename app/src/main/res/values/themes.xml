@@ -1,36 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Posecare" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/teal</item>
+        <item name="colorPrimary">@color/primary_cobalt</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/teal2</item>
-        <item name="android:colorBackground">@color/bg</item>
-        <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:textColor">@color/ink</item>
-    </style>
-    <style name="Theme.Posecare.Fullscreen" parent="Theme.Posecare">
-        <item name="android:statusBarColor">@color/dark</item>
+        <item name="colorPrimaryContainer">@color/primary_cobalt_soft</item>
+        <item name="colorOnPrimaryContainer">@color/primary_cobalt_dark</item>
+        <item name="colorSecondary">@color/vital_mint</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/vital_mint_soft</item>
+        <item name="colorOnSecondaryContainer">@color/vital_mint_dark</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/ink_primary</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorOutline">@color/border_subtle</item>
+        <item name="android:colorBackground">@color/surface_canvas</item>
+        <item name="android:statusBarColor">@color/hero_slate</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">@color/dark</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+        <item name="android:textColor">@color/ink_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
+
+    <style name="Theme.Posecare.Fullscreen" parent="Theme.Posecare">
+        <item name="android:statusBarColor">@color/hero_slate</item>
+        <item name="android:navigationBarColor">@color/hero_slate</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/hero_slate</item>
+    </style>
+
     <style name="BigButton" parent="Widget.Material3.Button">
-        <item name="android:minHeight">64dp</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">18dp</item>
-        <item name="backgroundTint">@color/teal</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/primary_cobalt</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/white</item>
     </style>
+
     <style name="GhostButton" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:minHeight">60dp</item>
-        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">18dp</item>
-        <item name="strokeColor">@color/teal</item>
-        <item name="android:textColor">@color/teal</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="strokeColor">@color/primary_cobalt</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/primary_cobalt</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/primary_cobalt</item>
     </style>
+
+    <style name="DangerButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">54dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/danger_red</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/white</item>
+    </style>
+
+    <style name="SegmentedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeColor">@color/border_subtle</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="backgroundTint">@color/selector_seg_bg</item>
+        <item name="android:textColor">@color/selector_seg_text</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="FilterChipStyle" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="chipStrokeColor">@color/border_subtle</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="android:minHeight">40dp</item>
+    </style>
+
+    <style name="BottomNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/primary_cobalt_soft</item>
+    </style>
+
     <style name="Card">
         <item name="android:background">@drawable/bg_card</item>
         <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="TabularNumber">
+        <item name="android:fontFeatureSettings">tnum</item>
     </style>
 </resources>

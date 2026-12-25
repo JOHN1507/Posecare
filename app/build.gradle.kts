@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -43,6 +45,9 @@ dependencies {
 
     // MediaPipe Pose Landmarker (deteksi 33 titik tubuh, berjalan di HP)
     implementation("com.google.mediapipe:tasks-vision:0.10.14")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
 
 // Unduh model pose sekali saat build pertama (butuh internet), disimpan di assets
@@ -54,7 +59,7 @@ val downloadPoseModel by tasks.registering {
         if (!dest.exists() || dest.length() < 1000) {
             dest.parentFile.mkdirs()
             println("Mengunduh model pose ke ${dest.path} ...")
-            java.net.URI(modelUrl).toURL().openStream().use { input ->
+            URI(modelUrl).toURL().openStream().use { input ->
                 dest.outputStream().use { input.copyTo(it) }
             }
         }

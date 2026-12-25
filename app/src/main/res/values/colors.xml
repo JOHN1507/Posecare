@@ -1,17 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="teal">#0E7C6B</color>
-    <color name="teal2">#14A38B</color>
-    <color name="mint">#E3F4EF</color>
-    <color name="ink">#13232B</color>
-    <color name="muted">#5B6F78</color>
-    <color name="line">#DBE5E8</color>
-    <color name="bg">#F6FAF9</color>
-    <color name="orange">#E8622C</color>
-    <color name="amber">#F4A62A</color>
-    <color name="red">#D93636</color>
-    <color name="good">#16A34A</color>
-    <color name="dark">#0B1A1E</color>
+    <!-- Opsi B: Studio Gerak Kontras Tinggi -->
+    <color name="hero_slate">#0F172A</color>
+    <color name="hero_slate_elevated">#1E293B</color>
+    <color name="hero_slate_stroke">#334155</color>
+
+    <color name="surface_canvas">#F6F8FB</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_subtle">#EEF2F6</color>
+    <color name="border_subtle">#E2E8F0</color>
+
+    <color name="primary_cobalt">#1D4ED8</color>
+    <color name="primary_cobalt_dark">#1E40AF</color>
+    <color name="primary_cobalt_soft">#DBEAFE</color>
+
+    <color name="vital_mint">#0D9488</color>
+    <color name="vital_mint_bright">#2DD4BF</color>
+    <color name="vital_mint_soft">#CCFBF1</color>
+    <color name="vital_mint_dark">#115E59</color>
+
+    <color name="vivid_coral">#EA580C</color>
+    <color name="vivid_coral_soft">#FFEDD5</color>
+    <color name="amber_warn">#D97706</color>
+    <color name="amber_soft">#FEF3C7</color>
+    <color name="danger_red">#DC2626</color>
+    <color name="danger_soft">#FEE2E2</color>
+
+    <color name="ink_primary">#0F172A</color>
+    <color name="ink_secondary">#334155</color>
+    <color name="ink_muted">#475569</color>
+    <color name="ink_on_dark">#F8FAFC</color>
+    <color name="ink_on_dark_muted">#94A3B8</color>
+
+    <color name="hud_scrim">#D90F172A</color>
+    <color name="hud_stroke">#2EFFFFFF</color>
     <color name="white">#FFFFFF</color>
-    <color name="ic_bg">#0E7C6B</color>
+
+    <!-- Backward-compatible aliases -->
+    <color name="teal">@color/vital_mint</color>
+    <color name="teal2">@color/vital_mint_bright</color>
+    <color name="mint">@color/primary_cobalt_soft</color>
+    <color name="ink">@color/ink_primary</color>
+    <color name="muted">@color/ink_muted</color>
+    <color name="line">@color/border_subtle</color>
+    <color name="bg">@color/surface_canvas</color>
+    <color name="orange">@color/vivid_coral</color>
+    <color name="amber">@color/amber_warn</color>
+    <color name="red">@color/danger_red</color>
+    <color name="good">@color/vital_mint</color>
+    <color name="dark">@color/hero_slate</color>
+    <color name="ic_bg">@color/hero_slate</color>
 </resources>
